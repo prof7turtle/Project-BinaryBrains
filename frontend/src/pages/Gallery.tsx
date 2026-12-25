@@ -1,3 +1,7 @@
+import camera1 from "../assets/algoheist/camera1.jpg";
+import camera2 from "../assets/algoheist/camera2.jpg";
+import camera3 from "../assets/algoheist/camera3.jpg";
+import camera4 from "../assets/algoheist/camera4.jpg";
 import { useState } from "react";
 import Layout from "@/components/layout/Layout";
 import { X } from "lucide-react";
@@ -49,6 +53,26 @@ const galleryImages = [
     alt: "Coding Workshop",
     category: "Workshops",
   },
+  {
+  src: camera1,
+  alt: "AlgoHeist Event",
+  category: "Events",
+},
+{
+  src: camera2,
+  alt: "AlgoHeist Event",
+  category: "Events",
+},
+{
+  src: camera3,
+  alt: "AlgoHeist Event",
+  category: "Events",
+},
+{
+  src: camera4,
+  alt: "AlgoHeist Event",
+  category: "Events",
+},
 ];
 
 const categories = ["All", "Events", "Workshops", "Team", "Hackathons"];
