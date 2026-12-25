@@ -1,6 +1,3 @@
-import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
 import Aurora from "../Aurora";
 
 const HeroSection = () => {
@@ -47,19 +44,6 @@ const HeroSection = () => {
             and problem solvers come together to build projects, host events,
             compete in hackathons, and grow through real collaboration.
           </p>
-
-          {/* CTA Buttons */}
-          <div className="mx-auto flex w-full max-w-md flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center sm:gap-4">
-            <Link to="/hackathon" className="w-full sm:w-auto">
-              <Button
-                size="xl"
-                className="w-full bg-[#F87014] text-white hover:bg-[#df6412] border border-[#F87014]/60 shadow-[0_0_30px_rgba(248,112,20,0.28)] sm:w-auto"
-              >
-                Register for AlgoHeist
-                <ArrowRight className="h-5 w-5" />
-              </Button>
-            </Link>
-          </div>
         </div>
       </div>
     </section>

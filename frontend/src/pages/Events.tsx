@@ -4,6 +4,14 @@ import { Calendar, MapPin, Users, Trophy } from "lucide-react";
 
 const pastEvents = [
   {
+    title: "AlgoHeist 2026",
+    date: "22nd March 2026",
+    description:
+      "Our flagship DSA coding competition with exciting prizes and opportunities.",
+    attendees: 300,
+    type: "Contest",
+  },
+  {
     title: "DSA Bootcamp 2025",
     date: "November 2025",
     description:
@@ -52,16 +60,7 @@ const pastEvents = [
   },
 ];
 
-const upcomingEvents = [
-  {
-    title: "AlgoHeist 2026",
-    date: "22nd March 2026",
-    location: "DIT Pune, Campus",
-    description:
-      "Our flagship DSA coding competition with exciting prizes and opportunities.",
-    featured: true,
-  }
-];
+const upcomingEvents = [];
 
 const Events = () => {
   return (
@@ -114,51 +113,53 @@ const Events = () => {
           </section>
 
           {/* Upcoming Events */}
-          <section className="px-6 pb-20">
-            <div className="max-w-6xl mx-auto">
-              <h2 className="text-2xl md:text-3xl font-display font-bold text-white mb-8">
-                Upcoming Events
-              </h2>
+          {upcomingEvents.length > 0 && (
+            <section className="px-6 pb-20">
+              <div className="max-w-6xl mx-auto">
+                <h2 className="text-2xl md:text-3xl font-display font-bold text-white mb-8">
+                  Upcoming Events
+                </h2>
 
-              <div className="space-y-6">
-                {upcomingEvents.map((event) => (
-                  <div
-                    key={event.title}
-                    className={`relative overflow-hidden rounded-3xl border p-6 md:p-8 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.28)] ${
-                      event.featured
-                        ? "border-[#F87014]/30 bg-[#F87014]/[0.06]"
-                        : "border-white/10 bg-white/[0.04]"
-                    }`}
-                  >
-                    {event.featured && (
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#F87014]/20 bg-[#F87014]/10 text-[#F87014] text-xs font-medium mb-4">
-                        <Trophy className="h-3 w-3" />
-                        Featured Event
-                      </div>
-                    )}
+                <div className="space-y-6">
+                  {upcomingEvents.map((event) => (
+                    <div
+                      key={event.title}
+                      className={`relative overflow-hidden rounded-3xl border p-6 md:p-8 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.28)] ${
+                        event.featured
+                          ? "border-[#F87014]/30 bg-[#F87014]/[0.06]"
+                          : "border-white/10 bg-white/[0.04]"
+                      }`}
+                    >
+                      {event.featured && (
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#F87014]/20 bg-[#F87014]/10 text-[#F87014] text-xs font-medium mb-4">
+                          <Trophy className="h-3 w-3" />
+                          Featured Event
+                        </div>
+                      )}
 
-                    <h3 className="text-xl md:text-2xl font-display font-bold text-white mb-2">
-                      {event.title}
-                    </h3>
+                      <h3 className="text-xl md:text-2xl font-display font-bold text-white mb-2">
+                        {event.title}
+                      </h3>
 
-                    <p className="text-white/65 mb-5 max-w-3xl">{event.description}</p>
+                      <p className="text-white/65 mb-5 max-w-3xl">{event.description}</p>
 
-                    <div className="flex flex-wrap gap-3 text-sm">
-                      <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-white/85">
-                        <Calendar className="h-4 w-4 text-[#F87014]" />
-                        {event.date}
-                      </div>
+                      <div className="flex flex-wrap gap-3 text-sm">
+                        <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-white/85">
+                          <Calendar className="h-4 w-4 text-[#F87014]" />
+                          {event.date}
+                        </div>
 
-                      <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-white/85">
-                        <MapPin className="h-4 w-4 text-[#F87014]" />
-                        {event.location}
+                        <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-white/85">
+                          <MapPin className="h-4 w-4 text-[#F87014]" />
+                          {event.location}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
-          </section>
+            </section>
+          )}
 
           {/* Past Events */}
           <section className="px-6 pb-24">
