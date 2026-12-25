@@ -1,6 +1,4 @@
 import Layout from "@/components/layout/Layout";
-import ideavoLogo from "@/assets/wordmark-dark.png";
-import unstopLogo from "@/assets/Unstop/Unstop_idGARQA_PG_0.png";
 
 const Sponsors = () => {
   return (
@@ -23,7 +21,7 @@ const Sponsors = () => {
             </h1>
 
             <p className="mx-auto mt-4 max-w-2xl text-white/65 text-base md:text-lg">
-              Meet the organizations supporting AlgoHeist 2026.
+              Meet the organizations supporting AlgoHeist 2027.
             </p>
 
             <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -31,22 +29,22 @@ const Sponsors = () => {
                 <p className="mb-4 text-xs uppercase tracking-[0.18em] text-white/60">
                   Sponsored By
                 </p>
-                <img
-                  src={ideavoLogo}
-                  alt="IDEAVO AI"
-                  className="mx-auto h-12 md:h-16 w-auto object-contain"
-                />
+                <div className="flex h-12 md:h-16 items-center justify-center">
+                  <p className="text-lg font-medium text-white/40">
+                    Coming Soon
+                  </p>
+                </div>
               </div>
 
               <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-8 backdrop-blur-xl shadow-[0_14px_40px_rgba(0,0,0,0.28)]">
                 <p className="mb-4 text-xs uppercase tracking-[0.18em] text-white/60">
                   Powered By
                 </p>
-                <img
-                  src={unstopLogo}
-                  alt="Unstop"
-                  className="mx-auto h-12 md:h-16 w-auto object-contain"
-                />
+                <div className="flex h-12 md:h-16 items-center justify-center">
+                  <p className="text-lg font-medium text-white/40">
+                    Coming Soon
+                  </p>
+                </div>
               </div>
             </div>
           </div>
