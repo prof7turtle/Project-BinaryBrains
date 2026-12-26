@@ -1,40 +1,88 @@
 import Layout from "@/components/layout/Layout";
-import { Button } from "@/components/ui/button";
-import {
-  Calendar,
-  MapPin,
-  Clock,
-  Trophy,
-  Code2,
-  Laptop,
-  ArrowRight,
-  CheckCircle2,
-} from "lucide-react";
 import Silk from "@/components/Silk";
 import ideavoLogo from "@/assets/wordmark-dark.png";
 import unstopLogo from "@/assets/Unstop/Unstop_idGARQA_PG_0.png";
 
-const timeline = [
-  { phase: "Registration Opens", date: "1st March 2026, 10:00 PM IST" },
-  { phase: "Registration Closes", date: "20th March 2026, 10:00 PM IST" },
-  { phase: "Reporting Time", date: "22nd March 2026, 8:00 AM (Late entries not allowed)" },
-  { phase: "Round 1 (Offline)", date: "22nd March 2026, 9:00 AM - 10:00 AM (Sharp start)" },
-  { phase: "Round 2 (Final)", date: "22nd March 2026, 10:30 AM - 12:00 PM" },
-  { phase: "Prize Distribution", date: "22nd March 2026, 12:15 PM - 12:25 PM" },
-];
-
-const tracks = [
-  "Arrays & Strings",
-  "Hashing & Maps",
-  "Recursion & Backtracking",
-  "Trees & Graphs",
-  "Dynamic Programming",
-  "Greedy Algorithms",
-];
-
 const Hackathon = () => {
   return (
     <Layout>
+      <style>{`
+        @keyframes algoheist-polaroid-drop {
+          0% {
+            opacity: 0;
+            transform: translateY(-28px) rotate(-6deg) scale(0.97);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0) rotate(-3deg) scale(1);
+          }
+        }
+
+        @keyframes algoheist-photo-develop {
+          0% {
+            filter: blur(12px) brightness(1.8) saturate(0.6) sepia(0.15);
+          }
+          55% {
+            filter: blur(3px) brightness(1.25) saturate(0.85) sepia(0.3);
+          }
+          100% {
+            filter: blur(0px) brightness(0.95) contrast(1.05) sepia(0.45);
+          }
+        }
+
+        @keyframes algoheist-stamp-land {
+          0% {
+            opacity: 0;
+            transform: translate(-50%, -50%) rotate(-12deg) scale(2.4);
+          }
+          70% {
+            opacity: 1;
+            transform: translate(-50%, -50%) rotate(-12deg) scale(0.94);
+          }
+          100% {
+            opacity: 0.92;
+            transform: translate(-50%, -50%) rotate(-12deg) scale(1);
+          }
+        }
+
+        .algoheist-polaroid {
+          transform: rotate(-3deg);
+          animation: algoheist-polaroid-drop 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .algoheist-photo-surface {
+          filter: blur(0px) brightness(0.95) contrast(1.05) sepia(0.45);
+          animation: algoheist-photo-develop 3s ease-out 0.1s both;
+        }
+
+        .algoheist-stamp {
+          top: 50%;
+          left: 50%;
+          opacity: 0.92;
+          transform: translate(-50%, -50%) rotate(-12deg) scale(1);
+          animation: algoheist-stamp-land 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.1) 3.1s both;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .algoheist-polaroid {
+            animation: none;
+            opacity: 1;
+            transform: rotate(-3deg);
+          }
+
+          .algoheist-photo-surface {
+            animation: none;
+            filter: blur(0px) brightness(0.95) contrast(1.05) sepia(0.45);
+          }
+
+          .algoheist-stamp {
+            animation: none;
+            opacity: 0.92;
+            transform: translate(-50%, -50%) rotate(-12deg) scale(1);
+          }
+        }
+      `}</style>
+
       <div className="relative overflow-hidden bg-[#0a0a0a] text-white">
         {/* Global background glow for continuity */}
         <div className="pointer-events-none absolute inset-0 z-0">
@@ -60,12 +108,7 @@ const Hackathon = () => {
           <div className="absolute inset-0 z-[2] bg-[radial-gradient(circle_at_top,rgba(250,117,24,0.22),transparent_34%)]" />
 
           <div className="container-tight relative z-10 flex min-h-[88vh] items-center py-20 md:py-24">
-            <div className="max-w-5xl mx-auto text-center">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-orange-500/30 bg-white/5 backdrop-blur-md text-sm font-medium text-orange-100 mb-6 shadow-[0_0_30px_rgba(250,117,24,0.12)]">
-                <Code2 className="h-4 w-4 text-[#FA7518]" />
-                Competitive DSA Contest
-              </div>
-
+            <div className="w-full max-w-5xl mx-auto text-center">
               <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-bold tracking-tight mb-6">
                 AlgoHeist{" "}
                 <span className="text-[#FA7518] drop-shadow-[0_0_18px_rgba(250,117,24,0.35)]">
@@ -73,56 +116,31 @@ const Hackathon = () => {
                 </span>
               </h1>
 
-              <p className="text-base sm:text-lg md:text-xl text-white/75 max-w-2xl mx-auto mb-10 leading-relaxed">
-                Test your algorithmic prowess in our flagship coding competition.
-                Solve hard problems, outthink the competition, and earn your place at the top.
-              </p>
+              {/* Nostalgic memory photo */}
+              <div className="my-10 sm:my-12 px-2">
+                <figure className="algoheist-polaroid mx-auto w-full max-w-[340px] rounded-[4px] bg-[#f3e6d0] p-3.5 pb-5 sm:p-4 sm:pb-6 shadow-[0_28px_60px_rgba(0,0,0,0.65),0_10px_24px_rgba(0,0,0,0.45)]">
+                  <div className="relative h-[230px] w-full overflow-hidden rounded-[2px]">
+                    <div
+                      aria-hidden="true"
+                      className="algoheist-photo-surface absolute inset-0"
+                      style={{
+                        background:
+                          "radial-gradient(circle at 28% 22%, rgba(255, 217, 184, 0.22), transparent 52%), radial-gradient(circle at 75% 78%, rgba(250, 117, 24, 0.24), transparent 50%), linear-gradient(150deg, #2a1406 0%, #5c2a0a 52%, #8a4512 100%)",
+                      }}
+                    />
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto mb-10">
-                <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl px-5 py-4 text-left shadow-[0_10px_40px_rgba(0,0,0,0.25)]">
-                  <div className="flex items-center gap-2 text-[#FA7518] mb-2">
-                    <Calendar className="h-5 w-5" />
-                    <span className="text-sm font-semibold uppercase tracking-wide">
-                      Date
-                    </span>
+                    <div className="algoheist-stamp pointer-events-none absolute whitespace-nowrap rounded-[4px] border-[3px] border-[#ffd9b8] px-4 py-1.5 text-lg font-bold uppercase tracking-[0.18em] text-[#ffd9b8] shadow-[0_0_0_2px_rgba(255,217,184,0.22)_inset] sm:px-5 sm:py-2 sm:text-[26px]">
+                      EVENT OVER
+                    </div>
                   </div>
-                  <p className="text-white font-medium">22nd March 2026</p>
-                </div>
 
-                <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl px-5 py-4 text-left shadow-[0_10px_40px_rgba(0,0,0,0.25)]">
-                  <div className="flex items-center gap-2 text-[#FA7518] mb-2">
-                    <MapPin className="h-5 w-5" />
-                    <span className="text-sm font-semibold uppercase tracking-wide">
-                      Venue
-                    </span>
-                  </div>
-                  <a href="https://maps.app.goo.gl/TMwPtnhSzaGQBnMd7" >
-                  <p className="text-white font-medium">DIT Pune Campus</p>
-                  </a>
-                </div>
-
-                <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl px-5 py-4 text-left shadow-[0_10px_40px_rgba(0,0,0,0.25)]">
-                  <div className="flex items-center gap-2 text-[#FA7518] mb-2">
-                    <Clock className="h-5 w-5" />
-                    <span className="text-sm font-semibold uppercase tracking-wide">
-                      Duration
-                    </span>
-                  </div>
-                  <p className="text-white font-medium">4 Hours 25 Minutes Total</p>
-                </div>
-              </div>
-
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href = "https://unstop.com/hackathons/algoheist-2026-ultimate-dsa-showdown-dr-dy-patil-institute-of-technology-1658552" >
-                <Button
-                  size="xl"
-                  className="bg-[#FA7518] text-white hover:bg-[#e96a14] border border-[#FA7518]/60 shadow-[0_0_30px_rgba(250,117,24,0.35)]"
-                  id="register"
-                > 
-                Register Now
-                  <ArrowRight className="h-5 w-5" />
-                </Button>
-                </a>
+                  <figcaption
+                    className="mt-4 text-center text-[26px] leading-tight text-[#3a2414] sm:text-[28px]"
+                    style={{ fontFamily: "'Caveat', cursive", fontWeight: 600 }}
+                  >
+                    22 March 2026. What a day!
+                  </figcaption>
+                </figure>
               </div>
 
               <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
@@ -147,208 +165,6 @@ const Hackathon = () => {
                     className="h-10 md:h-12 w-auto mx-auto object-contain"
                   />
                 </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Event Format */}
-        <section className="relative z-10 py-14 md:py-18 border-t border-white/5">
-          <div className="container-tight">
-            <div className="text-center mb-10">
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-4">
-                Event Format
-              </h2>              
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-              <div className="rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)]">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-[#FA7518]/10 border border-[#FA7518]/20 flex items-center justify-center">
-                    <Laptop className="h-6 w-6 text-[#FA7518]" />
-                  </div>
-                  <div>
-                    <h3 className="font-display font-bold text-xl text-white">
-                      Round 1
-                    </h3>
-                    <p className="text-sm text-white/60">Preliminary Round</p>
-                  </div>
-                </div>
-
-                <ul className="space-y-3 text-white/75">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#FA7518]" />
-                    Date : 22nd March 2026
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#FA7518]" />
-                    Reporting Time: 8:00 am
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#FA7518]" />
-                    Duration: 60 minutes
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#FA7518]" />
-                    Time: 9:00 am to 10:00 am (starts sharp)
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#FA7518]" />
-                    Late entries will not be allowed
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#FA7518]" />
-                    Mode: Offline
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#FA7518]" />
-                    Platform: Hackerrank
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#FA7518]" />
-                    Location: DIT Pune Campus
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#FA7518]" />
-                    Objective: Shortlisting top performers
-                  </li>
-                </ul>
-              </div>
-
-              <div className="rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-6 shadow-[0_10px_40px_rgba(0,0,0,0.25)]">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-[#FA7518]/10 border border-[#FA7518]/20 flex items-center justify-center">
-                    <Trophy className="h-6 w-6 text-[#FA7518]" />
-                  </div>
-                  <div>
-                    <h3 className="font-display font-bold text-xl text-white">
-                      Round 2
-                    </h3>
-                    <p className="text-sm text-white/60">Final Round</p>
-                  </div>
-                </div>
-
-                <ul className="space-y-3 text-white/75">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#FA7518]" />
-                    Date : 22nd March 2026
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#FA7518]" />
-                    Duration: 90 minutes
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#FA7518]" />
-                    Time: 10:30 am to 12:00 pm
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#FA7518]" />
-                    Mode: Offline
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#FA7518]" />
-                    Platform: Hackerrank
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#FA7518]" />
-                    Location: DIT Pune Campus
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#FA7518]" />
-                    Objective: Teams compete to win AlgoHeist 2026.
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Problem Tracks */}
-        <section className="relative z-10 py-14 md:py-18 border-t border-white/5">
-          <div className="container-tight">
-            <div className="text-center mb-10">
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-4">
-                Problem Tracks
-              </h2>
-              <p className="text-white/65">Topics covered in the competition</p>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-3xl mx-auto">
-              {tracks.map((track) => (
-                <div
-                  key={track}
-                  className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-4 text-center text-white/90 shadow-[0_8px_30px_rgba(0,0,0,0.2)] transition hover:border-[#FA7518]/40 hover:bg-[#FA7518]/[0.06]"
-                >
-                  <span className="font-medium">{track}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Timeline */}
-        <section className="relative z-10 py-14 md:py-18 border-t border-white/5">
-          <div className="container-tight">
-            <div className="text-center mb-10">
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-4">
-                Event Timeline
-              </h2>
-            </div>
-
-            <div className="max-w-3xl mx-auto">
-              <div className="relative">
-                <div className="absolute left-6 md:left-8 top-0 bottom-12 w-px bg-gradient-to-b from-[#FA7518] via-[#FA7518]/40 to-transparent" />
-
-                {timeline.map((item, index) => (
-                  <div
-                    key={item.phase}
-                    className="relative flex gap-6 md:gap-8 pb-8 last:pb-0"
-                  >
-                    <div className="relative z-10 flex-shrink-0">
-                      <div className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-black border-4 border-[#FA7518] flex items-center justify-center shadow-[0_0_20px_rgba(250,117,24,0.18)]">
-                        <span className="text-lg md:text-xl font-bold text-[#FA7518]">
-                          {index + 1}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex-1 rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-4 md:p-6 mt-1 shadow-[0_10px_30px_rgba(0,0,0,0.22)]">
-                      <h4 className="font-display font-bold text-lg md:text-xl text-white mb-1">
-                        {item.phase}
-                      </h4>
-                      <p className="text-base md:text-lg text-[#FA7518] font-medium flex items-center gap-2">
-                        <Calendar className="h-4 w-4" />
-                        {item.date}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="relative z-10 py-14 md:py-20 border-t border-white/5">
-          <div className="container-tight">
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] backdrop-blur-xl p-8 md:p-12 text-center shadow-[0_20px_60px_rgba(0,0,0,0.35)]">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(250,117,24,0.18),transparent_45%)]" />
-              <div className="relative z-10">
-                <h2 className="text-2xl md:text-4xl font-display font-bold text-white mb-4">
-                  Ready to Test Your Skills?
-                </h2>
-                <p className="text-white/70 mb-6 max-w-xl mx-auto">
-                  Step into an intense coding arena where logic, speed, and algorithms decide the winner.
-                </p>
-                <a href="https://unstop.com/hackathons/algoheist-2026-ultimate-dsa-showdown-dr-dy-patil-institute-of-technology-1658552">
-                <Button
-                  size="xl"
-                  className="bg-[#FA7518] text-white hover:bg-[#e96a14] shadow-[0_0_30px_rgba(250,117,24,0.3)]"
-                > 
-                  Register Now
-                  <ArrowRight className="h-5 w-5" />
-                </Button>
-                </a>
               </div>
             </div>
           </div>

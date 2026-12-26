@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 const floatingNavItems = [
   { name: "Home", link: "/" },
   { name: "About", link: "/about" },
+  { name: "Team", link: "/team" },
   { name: "Events", link: "/events" },
   { name: "Gallery", link: "/gallery" },
   { name: "Sponsors", link: "/sponsors" },
