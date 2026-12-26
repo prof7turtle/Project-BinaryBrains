@@ -1,8 +1,26 @@
+import { useEffect, useRef, useState } from "react";
+import { motion, useMotionValue, useReducedMotion } from "motion/react";
 import Layout from "@/components/layout/Layout";
 import LightRays from "@/components/LightRays";
 import { Calendar, MapPin, Users, Trophy } from "lucide-react";
 
-const pastEvents = [
+interface PastEvent {
+  title: string;
+  date: string;
+  description: string;
+  attendees: number;
+  type: string;
+}
+
+interface UpcomingEvent {
+  title: string;
+  date: string;
+  location: string;
+  description: string;
+  featured?: boolean;
+}
+
+const pastEvents: PastEvent[] = [
   {
     title: "AlgoHeist 2026",
     date: "22nd March 2026",
@@ -60,9 +78,99 @@ const pastEvents = [
   },
 ];
 
-const upcomingEvents = [];
+const upcomingEvents: UpcomingEvent[] = [];
 
 const Events = () => {
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const dotRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const shouldReduceMotion = useReducedMotion();
+  const lineScale = useMotionValue(0);
+  const [activeDots, setActiveDots] = useState<boolean[]>(() =>
+    pastEvents.map(() => false)
+  );
+
+  useEffect(() => {
+    let rafId = 0;
+
+    const updateTimeline = () => {
+      const container = timelineRef.current;
+      if (!container) return;
+
+      const rect = container.getBoundingClientRect();
+      const scrollY = window.scrollY;
+      const viewportHeight = window.innerHeight;
+      const scrollHeight = document.documentElement.scrollHeight;
+      const maxScroll = Math.max(0, scrollHeight - viewportHeight);
+
+      const timelineTop = rect.top + scrollY;
+      const timelineHeight = rect.height;
+
+      const anchorY = viewportHeight * 0.6;
+      const startScroll = timelineTop - anchorY;
+      const naturalEndScroll = timelineTop + timelineHeight - anchorY;
+      const effectiveEndScroll = Math.min(naturalEndScroll, maxScroll);
+
+      let progress: number;
+      if (maxScroll <= 1) {
+        progress = 1;
+      } else if (scrollY >= maxScroll - 1) {
+        progress = 1;
+      } else if (effectiveEndScroll <= startScroll) {
+        progress = scrollY >= effectiveEndScroll ? 1 : 0;
+      } else {
+        const raw = (scrollY - startScroll) / (effectiveEndScroll - startScroll);
+        progress = Math.min(1, Math.max(0, raw));
+      }
+
+      lineScale.set(progress);
+
+      const tipPx = progress * timelineHeight;
+      const nextActive = pastEvents.map((_, index) => {
+        if (progress >= 1) return true;
+        const dot = dotRefs.current[index];
+        if (!dot) return false;
+        const dotRect = dot.getBoundingClientRect();
+        const dotCenterPx = dotRect.top - rect.top + dotRect.height / 2;
+        return tipPx >= dotCenterPx;
+      });
+
+      setActiveDots((prev) => {
+        if (
+          prev.length === nextActive.length &&
+          prev.every((value, index) => value === nextActive[index])
+        ) {
+          return prev;
+        }
+        return nextActive;
+      });
+    };
+
+    const scheduleUpdate = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateTimeline);
+    };
+
+    updateTimeline();
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(scheduleUpdate)
+        : null;
+    if (resizeObserver && timelineRef.current) {
+      resizeObserver.observe(timelineRef.current);
+      resizeObserver.observe(document.documentElement);
+    }
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      resizeObserver?.disconnect();
+    };
+  }, [lineScale]);
   return (
     <Layout>
       <div className="relative min-h-screen overflow-hidden bg-black text-white">
@@ -168,33 +276,94 @@ const Events = () => {
                 Past Events
               </h2>
 
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {pastEvents.map((event) => (
-                  <div
-                    key={event.title}
-                    className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.22)] transition duration-300 hover:border-[#F87014]/30 hover:bg-[#F87014]/[0.04] hover:-translate-y-1"
-                  >
-                    <div className="flex items-center justify-between mb-4 gap-3">
-                      <span className="px-3 py-1 rounded-full border border-[#F87014]/20 bg-[#F87014]/10 text-[#F87014] text-xs font-medium">
-                        {event.type}
-                      </span>
-                      <span className="text-sm text-white/45">{event.date}</span>
-                    </div>
+              <div ref={timelineRef} className="relative mx-auto w-full">
+                {/* Centre line track + animated orange fill */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 bottom-0 left-1/2 z-0 w-[2px] -translate-x-1/2 rounded-full bg-white/15"
+                >
+                  <motion.div
+                    className="h-full w-full origin-top rounded-full bg-[#F87014] shadow-[0_0_12px_rgba(248,112,20,0.45)]"
+                    style={{ scaleY: lineScale }}
+                  />
+                </div>
 
-                    <h3 className="font-display font-semibold text-lg text-white mb-2">
-                      {event.title}
-                    </h3>
+                <ol className="flex flex-col md:gap-10">
+                  {pastEvents.map((event, index) => {
+                    const isLeft = index % 2 === 0;
+                    const isActive = activeDots[index] ?? false;
 
-                    <p className="text-sm text-white/60 mb-5 leading-relaxed">
-                      {event.description}
-                    </p>
+                    return (
+                      <li
+                        key={event.title}
+                        className={`relative md:grid md:grid-cols-2 md:gap-x-12 md:pt-0 ${
+                          index === 0 ? "pt-12" : "pt-16"
+                        }`}
+                      >
+                        {/* Timeline dot */}
+                        <span
+                          ref={(el) => {
+                            dotRefs.current[index] = el;
+                          }}
+                          aria-hidden="true"
+                          className={`pointer-events-none absolute left-1/2 z-20 h-4 w-4 -translate-x-1/2 rounded-full border-2 md:top-7 ${
+                            index === 0 ? "top-4" : "top-6"
+                          } ${
+                            shouldReduceMotion
+                              ? ""
+                              : "transition-[background-color,border-color,box-shadow] duration-300"
+                          } ${
+                            isActive
+                              ? "border-[#F87014] bg-[#F87014] shadow-[0_0_0_5px_rgba(248,112,20,0.2),0_0_18px_rgba(248,112,20,0.75)]"
+                              : "border-white/25 bg-[#0e0b09]"
+                          }`}
+                        />
 
-                    <div className="flex items-center gap-2 text-sm text-white/55">
-                      <Users className="h-4 w-4 text-[#F87014]" />
-                      {event.attendees} attendees
-                    </div>
-                  </div>
-                ))}
+                        {/* Card */}
+                        <motion.article
+                          initial={false}
+                          animate={{ y: shouldReduceMotion || isActive ? 0 : 12 }}
+                          transition={
+                            shouldReduceMotion
+                              ? { duration: 0 }
+                              : { duration: 0.4, ease: [0.22, 1, 0.36, 1] }
+                          }
+                          className={`relative z-10 mx-auto w-full max-w-[440px] rounded-3xl border bg-[#0e0b09] p-6 text-left md:mx-0 md:max-w-none ${
+                            isLeft ? "md:col-start-1" : "md:col-start-2"
+                          } ${
+                            shouldReduceMotion
+                              ? ""
+                              : "transition-[border-color,box-shadow] duration-300"
+                          } ${
+                            isActive
+                              ? "border-[#F87014]/60 shadow-[0_10px_30px_rgba(248,112,20,0.12)]"
+                              : "border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.22)]"
+                          }`}
+                        >
+                          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                            <span className="rounded-full border border-[#F87014]/20 bg-[#F87014]/10 px-3 py-1 text-xs font-medium text-[#F87014]">
+                              {event.type}
+                            </span>
+                            <span className="text-sm text-white/45">{event.date}</span>
+                          </div>
+
+                          <h3 className="mb-2 font-display text-lg font-semibold text-white">
+                            {event.title}
+                          </h3>
+
+                          <p className="mb-5 text-sm leading-relaxed text-white/60">
+                            {event.description}
+                          </p>
+
+                          <div className="flex items-center gap-2 text-sm text-white/55">
+                            <Users className="h-4 w-4 text-[#F87014]" />
+                            {event.attendees} attendees
+                          </div>
+                        </motion.article>
+                      </li>
+                    );
+                  })}
+                </ol>
               </div>
             </div>
           </section>
